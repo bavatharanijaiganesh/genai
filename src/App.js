@@ -1,24 +1,21 @@
-import logo from './logo.svg';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
+import GenAi from './components/GenAi';
+import ThankYou from './components/ThankYou';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/gen-ai-course-in-coimbatore" element={<GenAi />} />
+        <Route path="/gen-ai-course-in-coimbatore/" element={<GenAi />} />
+        <Route path="/gen-ai-course-in-coimbatore/thankyou" element={<ThankYou />} />
+        <Route path="/gen-ai-course-in-coimbatore/thankyou/" element={<ThankYou />} />
+        <Route path="/" element={<GenAi />} />
+        <Route path="*" element={<GenAi />} />
+      </Routes>
+    </Router>
   );
 }
 
